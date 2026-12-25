@@ -30,10 +30,13 @@ jobs:
             sleep 20
             adb exec-out screencap -p > ekran.png
             adb logcat -d -b crash > hata.txt
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK ve test sonucu
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: test-sonucu
+          name: arac-apk-ve-test
           path: |
+            app/build/outputs/apk/debug/app-debug.apk
             ekran.png
             hata.txt
       - run: gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "APK ${{ github.run_number }}" --notes "Arac launcher"
